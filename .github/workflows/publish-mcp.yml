@@ -1,0 +1,28 @@
+name: Publish Silent Door to the MCP Registry
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  publish:
+    if: github.repository == 'aibitious/silent-door-handoff' && github.ref == 'refs/heads/main' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - name: Fetch immutable public metadata and verify the bundle
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/aibitious/silent-door-handoff/66cb02b38047f82dec5df37b495bc17083ab7bed/server.json -o server.json
+          test "$(jq -r '.name' server.json)" = "io.github.aibitious/silent-door-handoff"
+          curl -fsSL https://github.com/aibitious/silent-door-handoff/releases/download/v0.7.0/silent-door-handoff.mcpb -o server.mcpb
+          echo "$(jq -r '.packages[0].fileSha256' server.json)  server.mcpb" | sha256sum -c -
+      - name: Publish using the repository identity
+        run: |
+          set -euo pipefail
+          curl -fsSL https://github.com/modelcontextprotocol/registry/releases/download/v1.8.33/mcp-publisher_linux_amd64.tar.gz -o publisher.tar.gz
+          echo "826bc9bcb14468966d32860c3009b1f47457ada2a07315d33e7a48efebb423d2  publisher.tar.gz" | sha256sum -c -
+          tar xzf publisher.tar.gz mcp-publisher
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish

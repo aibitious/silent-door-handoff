@@ -4,8 +4,7 @@
       "command": "npx",
       "args": [
         "--yes",
-        "--package=https://github.com/aibitious/silent-door-handoff/releases/download/v0.7.0/silent-door-handoff-0.7.0.tgz",
-        "silent-door-handoff",
+        "silent-door-handoff@0.7.0",
         "serve"
       ]
     }

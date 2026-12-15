@@ -1,0 +1,22 @@
+name: Publish verified Silent Door 0.7.0 to PyPI
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  publish:
+    if: github.repository == 'aibitious/silent-door-handoff' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - name: Fetch only the reviewed release wheel
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir dist
+          file=silent_door_handoff-0.7.0-py3-none-any.whl
+          curl --proto '=https' --proto-redir '=https' -fsSL "https://github.com/aibitious/silent-door-handoff/releases/download/v0.7.0/$file" -o "dist/$file"
+          echo "2c431698eed781f7b0d916c9b6d8c42ace4151d0f587f2e89646877f2acbbd96  dist/$file" | sha256sum --check
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3

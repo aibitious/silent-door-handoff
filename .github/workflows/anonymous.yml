@@ -1,0 +1,15 @@
+name: Anonymous release consumer
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  verify:
+    if: github.repository == 'aibitious/silent-door-handoff' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Discover, install and use the public release without credentials
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://raw.githubusercontent.com/aibitious/silent-door-handoff/$GITHUB_SHA/tools/anonymous_consumer.py" -o probe.py
+          python -I probe.py

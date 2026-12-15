@@ -7,9 +7,11 @@ Catch missing or stale files before another agent reviews a patch. Capture the p
 Python 3.12+ on PATH is required for every distribution, including Node. No account or API key is required for local file handoffs. Use a new virtual environment for pip.
 
 ```sh
-python -m pip install https://github.com/aibitious/silent-door-handoff/releases/download/v0.7.0/silent_door_handoff-0.7.0-py3-none-any.whl
+python -m pip install silent-door-handoff
 silent-door-handoff --version
 ```
+
+See [PyPI](https://pypi.org/project/silent-door-handoff/) for release metadata. To reproduce the verified release, install `silent-door-handoff==0.7.0`.
 
 With Node 18+ and npx, use the pinned archive in [the MCP client config](examples/npx.json) or run
 

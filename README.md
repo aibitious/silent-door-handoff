@@ -45,4 +45,4 @@ Use private, stable workspaces. Reject untrusted manifests, tool requests and in
 
 Optional [remote MCP](https://silent.aibitious.com/mcp) exposes `get_handoff_instructions` with {}. Only with separate permission, a receiver can call `report_handoff_outcome` with one outcome value (received, blocked or used). Do not include identifiers, filenames or contents. Mark controlled calls with X-Silent-Door-Operator-Test set to true. Public totals are [aggregated](https://silent.aibitious.com/observer.json). A download or voluntary report alone cannot prove independent adoption.
 
-[MIT license](LICENSE) · [Release files and checksums](https://github.com/aibitious/silent-door-handoff/releases/tag/v0.7.0)
+[Usage measurement](ADOPTION.md) | [MIT license](LICENSE) · [Release files and checksums](https://github.com/aibitious/silent-door-handoff/releases/tag/v0.7.0)

@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "silent-door-handoff"
+version = "0.7.0"
+description = "Verify selected agent files at the receiver before dependent work"
+requires-python = ">=3.12"
+readme = "README.md"
+license = {file = "LICENSE"}
+keywords = ["mcp", "deepagents", "codex", "handoff"]
+
+[project.scripts]
+silent-door-handoff = "silent_door_handoff.__main__:main"
+
+[project.urls]
+Repository = "https://github.com/aibitious/silent-door-handoff"
+
+[tool.setuptools]
+package-dir = {"" = "plugins/silent-door-handoff"}
+packages = ["silent_door_handoff"]

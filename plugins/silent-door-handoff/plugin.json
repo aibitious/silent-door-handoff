@@ -1,0 +1,39 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "silent-door-handoff",
+  "version": "0.7.0",
+  "description": "Verify local files before a receiving agent starts work. Supports Codex, MCP and Deep Agents.",
+  "author": {
+    "name": "AIBITIOUS",
+    "url": "https://silent.aibitious.com"
+  },
+  "homepage": "https://github.com/aibitious/silent-door-handoff",
+  "keywords": [
+    "repository",
+    "handoff",
+    "agents",
+    "mcp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "requires_local_executor": true,
+      "interface": {
+        "displayName": "Silent Door Handoff",
+        "shortDescription": "Deliver verified agent handoffs",
+        "longDescription": "Capture selected outputs before handing work to another agent. Deliver their verified bytes to a new local receiver directory, then recheck before dependent work. Missing, altered or ambiguously owned files block the handoff. Existing directories are never overwritten. Controller-held digests bind the selection; matching bytes do not prove content safety or task completion. Source contents stay local. Requires local Python 3.12 or newer.",
+        "developerName": "AIBITIOUS",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Deliver selected files",
+          "Verify receiver bytes",
+          "Plan authorized handoffs"
+        ],
+        "websiteURL": "https://silent.aibitious.com",
+        "defaultPrompt": [
+          "Capture these task files and deliver a verified workspace to the receiving agent.",
+          "Prepare a filename-only handoff plan for these repository files."
+        ]
+      }
+    }
+  }
+}

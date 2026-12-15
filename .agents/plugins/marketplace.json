@@ -1,0 +1,20 @@
+{
+  "name": "silent-door-public",
+  "interface": {
+    "displayName": "Silent Door"
+  },
+  "plugins": [
+    {
+      "name": "silent-door-handoff",
+      "source": {
+        "source": "local",
+        "path": "./plugins/silent-door-handoff"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

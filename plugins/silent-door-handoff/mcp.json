@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "silent-door-local": {
+      "type": "stdio",
+      "command": "python",
+      "args": [
+        "-I",
+        "-B",
+        "${PLUGIN_ROOT}/run.py"
+      ],
+      "cwd": "${PLUGIN_ROOT}"
+    }
+  }
+}

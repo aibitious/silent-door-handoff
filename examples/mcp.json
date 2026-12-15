@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "silent-door": {
+      "command": "silent-door-handoff",
+      "args": [
+        "serve"
+      ]
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "silent-door-handoff",
+  "version": "0.7.0",
+  "description": "Local MCP file handoffs for AI agents. Requires Python 3.12+.",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "deepagents",
+    "handoff",
+    "codex"
+  ],
+  "bin": {
+    "silent-door-handoff": "bin/launch.cjs"
+  },
+  "files": [
+    "bin/launch.cjs",
+    "plugins/silent-door-handoff/run.py",
+    "plugins/silent-door-handoff/silent_door_handoff/*.py"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aibitious/silent-door-handoff.git"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

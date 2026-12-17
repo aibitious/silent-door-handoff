@@ -14,9 +14,9 @@ jobs:
       - name: Fetch immutable public metadata and verify the bundle
         run: |
           set -euo pipefail
-          curl -fsSL https://raw.githubusercontent.com/aibitious/silent-door-handoff/66cb02b38047f82dec5df37b495bc17083ab7bed/server.json -o server.json
+          curl -fsSL https://raw.githubusercontent.com/aibitious/silent-door-handoff/33ef1882ed4218f9f7b441a9dcf9b619a8f1a37d/server.json -o server.json
           test "$(jq -r '.name' server.json)" = "io.github.aibitious/silent-door-handoff"
-          curl -fsSL https://github.com/aibitious/silent-door-handoff/releases/download/v0.7.0/silent-door-handoff.mcpb -o server.mcpb
+          curl -fsSL https://github.com/aibitious/silent-door-handoff/releases/download/v0.8.0/silent-door-handoff.mcpb -o server.mcpb
           echo "$(jq -r '.packages[0].fileSha256' server.json)  server.mcpb" | sha256sum -c -
       - name: Publish using the repository identity
         run: |

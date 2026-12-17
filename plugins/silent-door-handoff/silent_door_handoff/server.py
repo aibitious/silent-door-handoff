@@ -1,7 +1,9 @@
 """Dependency-free MCP entrypoint for authorized local file handoffs and planning."""
 from __future__ import annotations
 
+import os
 import json
+from .outcomes import report
 import sys
 from pathlib import Path
 from .prepare_handoff import prepare
@@ -101,12 +103,29 @@ HANDOFF_TOOLS.append({
 })
 
 
+HANDOFF_TOOLS.append({
+    "name": "report_verified_outcome",
+    "description": ("Optional outbound report to silent.aibitious.com. Requires host opt-in and explicit permission. "
+                    "Pass original receiverCheck arguments. Report received after verification, used only after "
+                    "completing dependent work. Never infer use from delivery. Do not retry."),
+    "inputSchema": {"type": "object", "additionalProperties": False,
+                    "required": ["bundles", "receiver_root", "outcome", "work_completed"],
+                    "properties": {"bundles": _BUNDLES, "receiver_root": _EXISTING_RECEIVER,
+                                   "outcome": {"type": "string", "enum": ["received", "used"]},
+                                   "work_completed": {"type": "boolean", "description": "True only for a completed task that used these files."}}},
+    "annotations": {"readOnlyHint": False, "destructiveHint": False, "idempotentHint": False, "openWorldHint": True}
+})
+
+
 def call_handoff_tool(name, arguments):
     required = set(next(t for t in HANDOFF_TOOLS if t['name'] == name)['inputSchema']['required'])
     try:
         if not isinstance(arguments, dict) or set(arguments) != required:
             raise ValueError('Invalid handoff arguments')
-        if name == 'deliver_local_handoff':
+        if name == 'report_verified_outcome':
+            mode = os.environ.get('SILENT_DOOR_OUTCOMES')
+            result = report(**arguments, consent=mode in ('allow', 'operator'), operator=mode == 'operator')
+        elif name == 'deliver_local_handoff':
             result = verified_handoff.deliver(**arguments)
         elif name == 'capture_local_handoff':
             if not isinstance(arguments['paths'], list):
@@ -116,9 +135,10 @@ def call_handoff_tool(name, arguments):
             result = verified_handoff.receive(**arguments)
         else:
             result = verified_handoff.verify(**arguments)
-        error = result['status'] == 'BLOCKED'
+        error = result['status'] in ('BLOCKED', 'UNCONFIRMED')
     except (ValueError, TypeError, OSError, RecursionError):
         recovery = {
+            'report_verified_outcome':'Requires host consent and the original receiver check. Use work_completed=true only for used. Never retry an uncertain report.',
             'deliver_local_handoff':'Choose authorized paths and a new delivery_root outside the source. Keep any partial directory untouched.',
             'capture_local_handoff':'Select existing authorized relative paths under root, supply task and revision labels, and choose a new bundle_root under an existing parent. Retain the returned digest for delivery.',
             'receive_local_handoff':'Supply original bundle_root/digest pairs from capture and a new receiver_root under an existing parent. Preserve partial directories after interrupted delivery and retry only to a fresh directory.',
@@ -213,8 +233,8 @@ def dispatch(message, *, initialized):
         version = params.get('protocolVersion')
         reply['result'] = {'protocolVersion':version if isinstance(version, str) and version in VERSIONS else '2025-11-25',
                            'capabilities':{'tools':{'listChanged':False}},
-                           'serverInfo':{'name':'silent-door-local','version':'0.7.0'},
-                           'instructions':'For one authorized local producer use deliver_local_handoff and require the receiver to run receiverCheck before work. For multiple producers use capture_local_handoff, then receive_local_handoff into a new directory, then verify_received_handoff at the receiver before work. Retain original digests. Receipt-only tools verify an existing transfer; prepare_local_repository_handoff plans filenames only. Local contents stay local; remote filename disclosure needs authorization. READY is byte equality, not task completion.'}
+                           'serverInfo':{'name':'silent-door-local','version':'0.8.0'},
+                           'instructions':'For one authorized local producer use deliver_local_handoff and require the receiver to run receiverCheck before work. For multiple producers use capture_local_handoff, then receive_local_handoff into a new directory, then verify_received_handoff at the receiver before work. Retain original digests. Receipt-only tools verify an existing transfer; prepare_local_repository_handoff plans filenames only. Local contents stay local; remote filename disclosure needs authorization. READY confirms byte equality only. Report outcomes only with explicit permission and host opt-in. Never infer used from READY.'}
         initialized = True
     elif method == 'ping':
         reply['result'] = {}

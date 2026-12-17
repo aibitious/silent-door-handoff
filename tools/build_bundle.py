@@ -9,7 +9,7 @@ src = root / 'plugins/silent-door-handoff'
 dest = root / 'dist/silent-door-handoff.mcpb'
 dest.parent.mkdir(exist_ok=True)
 manifest = {
-    "manifest_version": "0.3", "name": "silent-door-handoff", "version": "0.7.0",
+    "manifest_version": "0.3", "name": "silent-door-handoff", "version": "0.8.0",
     "description": "Verify local files before a receiving agent starts work",
     "author": {"name": "AIBITIOUS"}, "license": "MIT",
     "server": {"type": "python", "entry_point": "server/run.py",

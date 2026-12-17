@@ -17,7 +17,7 @@ def report():
             "confirmed_external_installs": None, "confirmed_independent_handoffs": None,
             "note": "Asset downloads may include operators, robots, retries and mirrors. Reports are voluntary and unverified. Local activity stays private."}
     try:
-        release = read("https://api.github.com/repos/aibitious/silent-door-handoff/releases/tags/v0.7.0")
+        release = read("https://api.github.com/repos/aibitious/silent-door-handoff/releases/tags/v0.8.0")
         data["published_at"] = release["published_at"]
         data["asset_downloads"] = {a["name"]: a["download_count"] for a in release["assets"]}
     except (URLError, OSError, KeyError, ValueError, TypeError):
@@ -30,7 +30,7 @@ def report():
             raise ValueError("Invalid or stale sample")
         stats = obs["protocol_by_experiment"]["silent-door-v0.5"]
         data["remote"] = dict(generated_at=obs["generated_at"], usage=stats["handoff_usage"],
-                              plans=stats["mcp_inputs"], excluded=stats["excluded_test_events"])
+                              completion_sources=stats.get("completion_sources"), plans=stats["mcp_inputs"], excluded=stats["excluded_test_events"])
     except (URLError, OSError, KeyError, ValueError, TypeError):
         data["remote"] = None
     return data

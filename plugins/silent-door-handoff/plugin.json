@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "silent-door-handoff",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Verify local files before a receiving agent starts work. Supports Codex, MCP and Deep Agents.",
   "author": {
     "name": "AIBITIOUS",

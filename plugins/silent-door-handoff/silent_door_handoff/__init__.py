@@ -2,5 +2,7 @@
 from .verified_handoff import capture, deliver, receive, verify
 from .silent_door_deepagents import verified_backend
 
-__all__ = ['capture', 'deliver', 'receive', 'verify', 'verified_backend']
-__version__ = '0.7.0'
+from .outcomes import report
+
+__all__ = ['report', 'capture', 'deliver', 'receive', 'verify', 'verified_backend']
+__version__ = '0.8.0'

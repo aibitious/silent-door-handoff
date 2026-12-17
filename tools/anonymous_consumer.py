@@ -23,7 +23,7 @@ def invoke(command, method, params):
     output = subprocess.run(command, input="".join(json.dumps(r)+"\n" for r in requests),
                             text=True, capture_output=True, timeout=90, check=True)
     parsed = [json.loads(line) for line in output.stdout.splitlines()]
-    assert parsed[0]["result"]["serverInfo"]["version"] == "0.7.0"
+    assert parsed[0]["result"]["serverInfo"]["version"] == "0.8.0"
     return parsed[-1]["result"]
 
 
@@ -31,12 +31,12 @@ def run(root):
     listing = json.loads(fetch("https://registry.modelcontextprotocol.io/v0.1/servers?search=silent-door"))
     entry = next(item["server"] for item in listing["servers"]
                  if item["server"]["name"] == "io.github.aibitious/silent-door-handoff"
-                 and item["server"]["version"] == "0.7.0")
+                 and item["server"]["version"] == "0.8.0")
     package = entry["packages"][0]
-    base = "https://github.com/aibitious/silent-door-handoff/releases/download/v0.7.0/"
+    base = "https://github.com/aibitious/silent-door-handoff/releases/download/v0.8.0/"
     assert package["identifier"] == base+"silent-door-handoff.mcpb"
     raw = fetch(package["identifier"])
-    assert hashlib.sha256(raw).hexdigest() == package["fileSha256"] == "b644bdf01f824f4ad1692691dcd1a76b6fe5197ef4cca3f678457e5908963c86"
+    assert hashlib.sha256(raw).hexdigest() == package["fileSha256"] == "a6f67b3f3d712d118914ccb8527d13482309bd30e0249bb432829de04a11425f"
     with zipfile.ZipFile(io.BytesIO(raw)) as archive:
         archive.extractall(root / "bundle")
     manifest = json.loads((root / "bundle/manifest.json").read_text())
@@ -58,8 +58,8 @@ def run(root):
     assert not (dest/"unselected").exists()
     assert (dest/"review.txt").read_bytes() == b"selected release notes"
     for filename, digest in [
-        ("silent_door_handoff-0.7.0-py3-none-any.whl","2c431698eed781f7b0d916c9b6d8c42ace4151d0f587f2e89646877f2acbbd96"),
-        ("silent-door-handoff-0.7.0.tgz","7c88a520634468ab0e066f2c61b00ff34cd2c486693033669db224de29eb1d9a")]:
+        ("silent_door_handoff-0.8.0-py3-none-any.whl","2863d41489d74cf0264714879e4efe41fa70ef1c3294cc9438681c11cdc2c540"),
+        ("silent-door-handoff-0.8.0.tgz","d955aa494baf2c278882f71ede947ba395ead9b1f2f5a806564d7fb8bd9cd5b7")]:
         data = fetch(base + filename)
         assert hashlib.sha256(data).hexdigest() == digest
         (root/filename).write_bytes(data)

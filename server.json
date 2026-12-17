@@ -7,12 +7,12 @@
     "url": "https://github.com/aibitious/silent-door-handoff",
     "source": "github"
   },
-  "version": "0.7.0",
+  "version": "0.8.0",
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/aibitious/silent-door-handoff/releases/download/v0.7.0/silent-door-handoff.mcpb",
-      "fileSha256": "b644bdf01f824f4ad1692691dcd1a76b6fe5197ef4cca3f678457e5908963c86",
+      "identifier": "https://github.com/aibitious/silent-door-handoff/releases/download/v0.8.0/silent-door-handoff.mcpb",
+      "fileSha256": "a6f67b3f3d712d118914ccb8527d13482309bd30e0249bb432829de04a11425f",
       "transport": {
         "type": "stdio"
       }

@@ -1,4 +1,4 @@
-name: Publish verified Silent Door 0.7.0 to PyPI
+name: Publish verified Silent Door 0.8.0 to PyPI
 on:
   workflow_dispatch:
 permissions: {}
@@ -16,7 +16,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir dist
-          file=silent_door_handoff-0.7.0-py3-none-any.whl
-          curl --proto '=https' --proto-redir '=https' -fsSL "https://github.com/aibitious/silent-door-handoff/releases/download/v0.7.0/$file" -o "dist/$file"
-          echo "2c431698eed781f7b0d916c9b6d8c42ace4151d0f587f2e89646877f2acbbd96  dist/$file" | sha256sum --check
+          file=silent_door_handoff-0.8.0-py3-none-any.whl
+          curl --proto '=https' --proto-redir '=https' -fsSL "https://github.com/aibitious/silent-door-handoff/releases/download/v0.8.0/$file" -o "dist/$file"
+          echo "2863d41489d74cf0264714879e4efe41fa70ef1c3294cc9438681c11cdc2c540  dist/$file" | sha256sum --check
       - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3

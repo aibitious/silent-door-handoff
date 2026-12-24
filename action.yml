@@ -1,0 +1,38 @@
+name: Silent Door verified handoff
+description: Pass small public agent outputs between GitHub jobs and verify them before review
+inputs:
+  mode:
+    description: capture or receive
+    required: true
+  paths:
+    description: JSON array of authorized public paths relative to the workspace, identical on both jobs
+    required: true
+  packet:
+    description: Public capture output for receive
+    required: false
+    default: ''
+  digest:
+    description: Original controller digest from capture
+    required: false
+    default: ''
+outputs:
+  packet:
+    description: Public transport payload
+    value: ${{ steps.transfer.outputs.packet }}
+  digest:
+    description: Capture digest
+    value: ${{ steps.transfer.outputs.digest }}
+  directory:
+    description: Fresh receiver path after verification
+    value: ${{ steps.transfer.outputs.directory }}
+runs:
+  using: composite
+  steps:
+    - id: transfer
+      shell: bash
+      env:
+        SD_MODE: ${{ inputs.mode }}
+        SD_PATHS: ${{ inputs.paths }}
+        SD_PACKET: ${{ inputs.packet }}
+        SD_DIGEST: ${{ inputs.digest }}
+      run: python3 -I -B "$GITHUB_ACTION_PATH/tools/job_handoff.py"

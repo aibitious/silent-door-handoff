@@ -1,5 +1,13 @@
 # How to interpret usage
 
+The release pipeline uses a controller-bound handoff for every matching change.
+Its checks, local model runs, and operator exercises remain first-party usage.
+The observer separates MCP list-only patterns, lists from clients with tool
+attempts, and probable crawlers. Ten successful lists on three or more UTC
+dates without any recorded tools/call suggest automated indexing. An attempt
+does not establish a successful plan, file transfer or independent deployment.
+No fingerprint is a verified agent identity.
+
 Run `python tools/usage.py` for aggregate release downloads and remote planner events.
 An unavailable or stale source gives null. GitHub counts may be delayed. No accounts
 or identifiers are required. The server sees a request for public statistics.

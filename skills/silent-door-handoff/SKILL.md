@@ -5,6 +5,12 @@ description: Verify selected files before another agent reviews or executes them
 
 # Silent Door handoff
 
+For separate GitHub jobs with explicitly authorized public outputs only,
+use the capture and receive steps in [the integration guide](https://github.com/aibitious/silent-door-handoff/blob/main/INTEGRATIONS.md).
+For a configured Deep Agents writer and reviewer, use run_review from that
+guide and stop on missing evidence. These are controller choices. Do not
+start jobs, install dependencies, or send files without authorization.
+
 For an authorized local handoff on a trusted shared host, select only the files
 the receiver needs. A shared, stable checkout usually needs no copy.
 Use the local MCP server or the installed silent-door-handoff CLI.

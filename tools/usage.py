@@ -30,7 +30,7 @@ def report():
             raise ValueError("Invalid or stale sample")
         stats = obs["protocol_by_experiment"]["silent-door-v0.5"]
         data["remote"] = dict(generated_at=obs["generated_at"], usage=stats["handoff_usage"],
-                              completion_sources=stats.get("completion_sources"), plans=stats["mcp_inputs"], excluded=stats["excluded_test_events"])
+                              completion_sources=stats.get("completion_sources"), discovery=stats.get("mcp_discovery"), plans=stats["mcp_inputs"], excluded=stats["excluded_test_events"])
     except (URLError, OSError, KeyError, ValueError, TypeError):
         data["remote"] = None
     return data

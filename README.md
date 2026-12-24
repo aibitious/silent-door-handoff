@@ -2,6 +2,12 @@
 
 Catch missing or stale files before another agent reviews a patch. Capture the producer's selected outputs before a parallel merge, keep the original digests in the controller, then verify the bytes at the receiver. Works locally with MCP, Codex and Deep Agents.
 
+## Connect an existing workflow
+
+- [GitHub Actions](INTEGRATIONS.md#github-actions) passes selected public outputs between jobs. Our release review uses this path before publishing.
+- [Deep Agents](INTEGRATIONS.md#deep-agents) connects a writer to a reviewer through a verified file selection, with optional required evidence.
+- [Agent skill](skills/silent-door-handoff/SKILL.md) describes the local and cross-job choices.
+
 ## Install
 
 Python 3.12+ on PATH is required for every distribution, including Node. No account or API key is required for local file handoffs. Use a new virtual environment for pip.

@@ -1,0 +1,80 @@
+name: Verified release handoff
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+    outputs:
+      version:
+        description: Matched package and server version
+        value: ${{ jobs.review.outputs.version }}
+permissions:
+  contents: read
+env:
+  SELECTION: '["package.json","server.json","pyproject.toml","plugins/silent-door-handoff/plugin.json","examples/npx.json"]'
+jobs:
+  collect:
+    if: github.repository == 'aibitious/silent-door-handoff' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      packet: ${{ steps.collect.outputs.packet }}
+      digest: ${{ steps.collect.outputs.digest }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - id: collect
+        uses: aibitious/silent-door-handoff@c12892c2994f742acaa5b23f7ab1703aae2cd0fa
+        with:
+          mode: capture
+          paths: ${{ env.SELECTION }}
+  review:
+    needs: collect
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.check.outputs.version }}
+    steps:
+      - id: receive
+        uses: aibitious/silent-door-handoff@c12892c2994f742acaa5b23f7ab1703aae2cd0fa
+        with:
+          mode: receive
+          paths: ${{ env.SELECTION }}
+          packet: ${{ needs.collect.outputs.packet }}
+          digest: ${{ needs.collect.outputs.digest }}
+      - name: Review only verified public release files
+        id: check
+        working-directory: ${{ steps.receive.outputs.directory }}
+        shell: python
+        run: |
+          import json, os, re, tomllib
+          from pathlib import Path
+          def read(name):
+              return json.loads(Path(name).read_text(encoding="utf-8"))
+          npm = read("package.json")
+          python = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8"))["project"]
+          plugin = read("plugins/silent-door-handoff/plugin.json")
+          server = read("server.json")
+          npx = read("examples/npx.json")["mcpServers"]["silent-door"]
+          name = "silent-door-handoff"
+          version = npm["version"]
+          if not re.fullmatch(r"[0-9]+[.][0-9]+[.][0-9]+", version):
+              raise SystemExit("Invalid release version")
+          if any(item["name"] != name or item["version"] != version for item in (npm, python, plugin)):
+              raise SystemExit("Python, npm and plugin metadata disagree")
+          if server["name"] != "io.github.aibitious/" + name or server["version"] != version:
+              raise SystemExit("MCP Registry metadata disagrees")
+          package = server["packages"][0]
+          expected = f"https://github.com/aibitious/{name}/releases/download/v{version}/{name}.mcpb"
+          if package["identifier"] != expected or not re.fullmatch("[a-f0-9]{64}", package["fileSha256"]):
+              raise SystemExit("MCP bundle reference disagrees")
+          if npx["command"] != "npx" or npx["args"] != ["--yes", name + "@" + version, "serve"]:
+              raise SystemExit("Published npx configuration disagrees")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print("version=" + version, file=out)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
+              print(f"Verified five release inputs for {name} {version}. The reviewer used only the delivered files.", file=out)
+          print("Release metadata consistent", version)

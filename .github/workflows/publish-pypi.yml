@@ -3,8 +3,13 @@ on:
   workflow_dispatch:
 permissions: {}
 jobs:
+  review_release:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/release-handoff.yml
   publish:
-    if: github.repository == 'aibitious/silent-door-handoff' && github.ref == 'refs/heads/main'
+    needs: review_release
+    if: needs.review_release.outputs.version == '0.8.0' && github.repository == 'aibitious/silent-door-handoff' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     environment: pypi
